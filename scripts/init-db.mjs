@@ -50,6 +50,23 @@ if (marker.rowCount) {
   const r = await client.query("UPDATE tracks SET category = 'Smooth Jazz' WHERE category = 'Jazz'");
   console.log(`renamed ${r.rowCount} track(s) from Jazz to Smooth Jazz`);
 }
+// Genres for the upload dropdown. Seeded once with the built-in list plus every
+// category already in use; the marker row keeps deleted genres from coming back.
+await client.query("CREATE TABLE IF NOT EXISTS genres (name text PRIMARY KEY)");
+const genreMarker = await client.query(
+  "INSERT INTO settings (key) VALUES ('seeded_genres') ON CONFLICT (key) DO NOTHING RETURNING key",
+);
+if (genreMarker.rowCount) {
+  const defaults = ["Pop", "Rock", "Hip-Hop", "Electronic", "Smooth Jazz", "Classical", "Podcast", "Other"];
+  await client.query(
+    `INSERT INTO genres (name)
+     SELECT name FROM unnest($1::text[]) AS name
+     UNION SELECT DISTINCT category FROM tracks WHERE category <> 'Uncategorized'
+     ON CONFLICT DO NOTHING`,
+    [defaults],
+  );
+  console.log("seeded genres");
+}
 // Move any files still stored in Postgres into the bucket. A failure here must not
 // block startup: the app still reads whatever remains in the database.
 try {

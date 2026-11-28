@@ -27,3 +27,9 @@ export const settings = pgTable("settings", {
   data: bytea("data"),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
+
+// Genres offered in the upload dropdown. Seeded once from the built-in list and
+// the categories already in use; new ones are added when a track is uploaded.
+export const genres = pgTable("genres", {
+  name: text("name").primaryKey(),
+});

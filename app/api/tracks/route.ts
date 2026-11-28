@@ -4,6 +4,7 @@ import { randomBytes } from "crypto";
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/auth";
 import { deleteObject, putObject, storageEnabled } from "@/storage";
+import { addGenre } from "@/genres";
 import { DEFAULT_ARTIST, DEFAULT_CATEGORY } from "../../categories";
 
 export const runtime = "nodejs";
@@ -63,5 +64,6 @@ export async function POST(req: Request) {
   } else {
     await db.insert(tracks).values({ ...values, data: buf, cover: coverData, coverMime });
   }
+  await addGenre(category);
   return NextResponse.json({ slug });
 }

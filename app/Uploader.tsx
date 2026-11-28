@@ -1,13 +1,13 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { CATEGORIES, DEFAULT_ARTIST } from "./categories";
+import { DEFAULT_ARTIST } from "./categories";
 
 type Item = { file: File; title: string; artist: string; cover: File | null; status: "pending" | "uploading" | "done" | "error"; error?: string };
 
 const input = "rounded-lg bg-black/30 px-3 py-2 outline-none ring-1 ring-white/10 focus:ring-indigo-400";
 
-export default function Uploader() {
+export default function Uploader({ genres }: { genres: string[] }) {
   const router = useRouter();
   const [items, setItems] = useState<Item[]>([]);
   const [category, setCategory] = useState("");
@@ -66,7 +66,7 @@ export default function Uploader() {
           <div>
             <input list="categories" value={category} onChange={(e) => setCategory(e.target.value)}
               placeholder="Category (applies to all) — pick or type your own" className={`${input} w-full`} />
-            <datalist id="categories">{CATEGORIES.map((c) => <option key={c} value={c} />)}</datalist>
+            <datalist id="categories">{genres.map((c) => <option key={c} value={c} />)}</datalist>
           </div>
           <ul className="space-y-3">
             {items.map((it, i) => (

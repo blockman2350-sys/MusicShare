@@ -8,6 +8,8 @@ import LogoutButton from "./LogoutButton";
 import TrackRow from "./TrackRow";
 import PlayAll from "./PlayAll";
 import DefaultCoverEditor from "./DefaultCoverEditor";
+import GenreManager from "./GenreManager";
+import { listGenres } from "@/genres";
 import { defaultCoverUrl } from "@/defaultCover";
 
 export const dynamic = "force-dynamic";
@@ -21,6 +23,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
     .from(tracks)
     .groupBy(tracks.category)
     .orderBy(tracks.category);
+  const allGenres = await listGenres();
+  const counts = Object.fromEntries(categoryRows.map((c) => [c.category, c.n]));
   const list = await db
     .select({
       slug: tracks.slug, mimeType: tracks.mimeType, title: tracks.title, artist: tracks.artist, size: tracks.size, plays: tracks.plays,
@@ -35,7 +39,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
       <div className="mx-auto max-w-3xl px-4 py-12">
         <h1 className="text-4xl font-bold tracking-tight">🎵 SoundShelf</h1>
         <p className="mt-2 text-zinc-400">Store your music and share it with a link.</p>
-        {admin ? <Uploader /> : null}
+        {admin ? <Uploader genres={allGenres} /> : null}
+        {admin ? <GenreManager genres={allGenres} counts={counts} /> : null}
         {admin ? <DefaultCoverEditor coverUrl={fallbackCover} /> : null}
         <div className="mt-12 mb-4 flex items-center justify-between gap-3">
           <h2 className="text-xl font-semibold">{category ? `${category} (${list.length})` : `Your library (${list.length})`}</h2>
