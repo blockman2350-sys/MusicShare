@@ -1,11 +1,27 @@
 import { db } from "@/db";
 import { tracks } from "@/db/schema";
 import { eq, sql } from "drizzle-orm";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DEFAULT_ARTIST } from "../../categories";
 import { defaultCoverUrl } from "@/defaultCover";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const [t] = await db.select({ title: tracks.title, artist: tracks.artist }).from(tracks).where(eq(tracks.slug, slug));
+  if (!t) return { title: "Song not found" };
+  const title = `${t.title} by ${t.artist || DEFAULT_ARTIST}`;
+  const description = `Listen to ${t.title} by ${t.artist || DEFAULT_ARTIST} on SoundShelf.`;
+  const image = `/api/tracks/${slug}/cover`;
+  return {
+    title,
+    description,
+    openGraph: { title, description, type: "music.song", url: `/t/${slug}`, siteName: "SoundShelf", images: [{ url: image }] },
+    twitter: { card: "summary", title, description, images: [image] },
+  };
+}
 
 export default async function SharePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

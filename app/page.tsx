@@ -1,6 +1,7 @@
 import { db } from "@/db";
 import { tracks } from "@/db/schema";
 import { desc, eq, sql } from "drizzle-orm";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdmin } from "@/auth";
 import Uploader from "./Uploader";
@@ -13,6 +14,11 @@ import { listGenres } from "@/genres";
 import { defaultCoverUrl } from "@/defaultCover";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ category?: string }> }): Promise<Metadata> {
+  const { category } = await searchParams;
+  return category ? { title: category } : {};
+}
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category } = await searchParams;

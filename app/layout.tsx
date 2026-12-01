@@ -3,8 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Arena Next.js PostgreSQL Starter",
-  description: "Starter template with Next.js, Drizzle, and PostgreSQL.",
+  metadataBase: new URL("https://musicshare-production-0231.up.railway.app"),
+  title: { default: "SoundShelf", template: "%s · SoundShelf" },
+  description: "Music by Tracy Blocker. Listen and share with a link.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
