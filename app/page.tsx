@@ -8,6 +8,7 @@ import Uploader from "./Uploader";
 import LogoutButton from "./LogoutButton";
 import TrackRow from "./TrackRow";
 import PlayAll from "./PlayAll";
+import NowPlaying from "./NowPlaying";
 import DefaultCoverEditor from "./DefaultCoverEditor";
 import GenreManager from "./GenreManager";
 import { listGenres } from "@/genres";
@@ -42,6 +43,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ c
     .orderBy(desc(tracks.createdAt));
   return (
     <main className="min-h-screen bg-gradient-to-b from-zinc-950 to-indigo-950 text-zinc-100">
+      <NowPlaying />
       <div className="mx-auto max-w-3xl px-4 py-12">
         <h1 className="text-4xl font-bold tracking-tight">🎵 SoundShelf</h1>
         <p className="mt-2 text-zinc-400">Store your music and share it with a link.</p>
