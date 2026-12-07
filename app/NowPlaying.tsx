@@ -9,7 +9,7 @@ export default function NowPlaying() {
   const mirror = useRef<HTMLVideoElement | null>(null);
   const el = info?.el;
   // For MP4s the lyrics are part of the picture, so mirror the playing video into the bar.
-  const isVideo = el instanceof HTMLVideoElement;
+  const isVideo = el?.tagName === "VIDEO";
   useEffect(() => {
     const m = mirror.current;
     const cap = (el as (HTMLVideoElement & { captureStream?: () => MediaStream }) | undefined)?.captureStream;
