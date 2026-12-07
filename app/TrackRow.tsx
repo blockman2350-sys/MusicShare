@@ -59,7 +59,7 @@ export default function TrackRow({ track, canDelete = false }: { track: T; canDe
         </div>
       </div>
       {track.mimeType.startsWith("video/") ? (
-        <video ref={mediaRef as React.RefObject<HTMLVideoElement>} controls playsInline preload="none" poster={track.coverUrl ?? undefined} src={`/api/tracks/${track.slug}`} onPlay={onPlay} onPause={() => setPlaying(false)} className={`mt-3 w-full rounded-lg bg-black ${shown ? "" : "hidden"}`} />
+        <video ref={mediaRef as React.RefObject<HTMLVideoElement>} controls playsInline preload="none" poster={track.coverUrl ?? undefined} src={`/api/tracks/${track.slug}`} onPlay={onPlay} onPause={() => setPlaying(false)} className={shown ? "fixed left-1/2 top-[4.25rem] z-20 max-h-64 w-[min(46rem,calc(100%-2rem))] -translate-x-1/2 rounded-lg bg-black shadow-2xl ring-1 ring-white/10" : "hidden"} />
       ) : (
         <audio ref={mediaRef as React.RefObject<HTMLAudioElement>} controls preload="none" src={`/api/tracks/${track.slug}`} onPlay={onPlay} onPause={() => setPlaying(false)} className={`mt-3 w-full ${shown ? "" : "hidden"}`} />
       )}
