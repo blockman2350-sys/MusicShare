@@ -1,11 +1,23 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Info = { title: string; artist: string; cover: string; paused: boolean; el: HTMLMediaElement };
 
 // Sticky bar at the top showing whichever track in #tracklist is playing (or last played).
 export default function NowPlaying() {
   const [info, setInfo] = useState<Info | null>(null);
+  const mirror = useRef<HTMLVideoElement | null>(null);
+  const el = info?.el;
+  // For MP4s the lyrics are part of the picture, so mirror the playing video into the bar.
+  const isVideo = el instanceof HTMLVideoElement;
+  useEffect(() => {
+    const m = mirror.current;
+    const cap = (el as (HTMLVideoElement & { captureStream?: () => MediaStream }) | undefined)?.captureStream;
+    if (!m || !el || !isVideo || !cap) return;
+    m.srcObject = cap.call(el);
+    m.play().catch(() => {});
+    return () => { m.srcObject = null; };
+  }, [el, isVideo]);
 
   useEffect(() => {
     const read = (e: Event, paused: boolean) => {
@@ -46,6 +58,11 @@ export default function NowPlaying() {
         </div>
         <button onClick={toggle} aria-label={info.paused ? "Play" : "Pause"} className="rounded-md bg-white/10 px-3 py-1 text-sm hover:bg-white/20">{info.paused ? "▶" : "⏸"}</button>
       </div>
+      {isVideo && (
+        <div className="mx-auto max-w-3xl px-4 pb-2">
+          <video ref={mirror} muted playsInline className="max-h-64 w-full rounded-lg bg-black object-contain" />
+        </div>
+      )}
     </div>
   );
 }
