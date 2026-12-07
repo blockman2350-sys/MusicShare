@@ -34,7 +34,7 @@ export default function TrackRow({ track, canDelete = false }: { track: T; canDe
     router.refresh();
   };
   return (
-    <li className="rounded-xl border border-white/10 bg-white/5 p-3">
+    <li data-title={track.title} data-artist={track.artist || DEFAULT_ARTIST} data-cover={track.coverUrl ?? ""} className="rounded-xl border border-white/10 bg-white/5 p-3">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-3">
           <button type="button" onClick={toggle} aria-label={playing ? "Pause" : "Play"} className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg">
